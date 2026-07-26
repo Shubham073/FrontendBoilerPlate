@@ -65,8 +65,13 @@ export function MainLayout() {
                 borderRadius: 2,
                 bgcolor: active ? 'primary.main' : 'transparent',
                 color: active ? 'primary.contrastText' : 'text.primary',
+                transition: (theme) =>
+                  theme.transitions.create(['background-color', 'transform', 'color'], {
+                    duration: theme.transitions.duration.shorter,
+                  }),
                 '&:hover': {
                   bgcolor: active ? 'primary.dark' : 'action.hover',
+                  transform: 'translateX(4px)',
                 },
               }}
             >
@@ -82,9 +87,33 @@ export function MainLayout() {
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', bgcolor: 'background.default' }}>
       <CssBaseline />
-      <AppBar position="fixed" color="inherit">
+      <AppBar
+        position="fixed"
+        color="inherit"
+        sx={{
+          backdropFilter: 'blur(14px)',
+          backgroundColor: 'rgba(255, 255, 255, 0.88)',
+          transition: (theme) =>
+            theme.transitions.create(['background-color', 'box-shadow'], {
+              duration: theme.transitions.duration.shorter,
+            }),
+        }}
+      >
         <Toolbar>
-          <IconButton color="inherit" edge="start" onClick={() => dispatch(toggleSidebar())}>
+          <IconButton
+            color="inherit"
+            edge="start"
+            onClick={() => dispatch(toggleSidebar())}
+            sx={{
+              transition: (theme) =>
+                theme.transitions.create(['transform', 'background-color'], {
+                  duration: theme.transitions.duration.shorter,
+                }),
+              '&:hover': {
+                transform: 'translateY(-1px)',
+              },
+            }}
+          >
             <MenuIcon />
           </IconButton>
           <Stack sx={{ ml: 1 }}>
@@ -94,28 +123,66 @@ export function MainLayout() {
             </Typography>
           </Stack>
           <Box sx={{ flexGrow: 1 }} />
-          <Button color="inherit" startIcon={<LogoutIcon />} onClick={signOut}>
+          <Button
+            color="inherit"
+            startIcon={<LogoutIcon />}
+            onClick={signOut}
+            sx={{
+              transition: (theme) =>
+                theme.transitions.create(['transform', 'background-color'], {
+                  duration: theme.transitions.duration.shorter,
+                }),
+              '&:hover': {
+                transform: 'translateY(-1px)',
+              },
+            }}
+          >
             Logout
           </Button>
         </Toolbar>
       </AppBar>
 
-      {isDesktop && sidebarOpen ? (
+      {isDesktop ? (
         <Drawer
           variant="permanent"
           open
           sx={{
-            width: SIDEBAR_WIDTH,
+            width: sidebarOpen ? SIDEBAR_WIDTH : 0,
             flexShrink: 0,
+            transition: (theme) =>
+              theme.transitions.create('width', {
+                duration: theme.transitions.duration.standard,
+                easing: theme.transitions.easing.easeInOut,
+              }),
             '& .MuiDrawer-paper': {
-              width: SIDEBAR_WIDTH,
+              width: sidebarOpen ? SIDEBAR_WIDTH : 0,
               boxSizing: 'border-box',
               top: 64,
               height: 'calc(100% - 64px)',
+              overflowX: 'hidden',
+              borderRight: sidebarOpen ? undefined : 'none',
+              transition: (theme) =>
+                theme.transitions.create(['width', 'box-shadow'], {
+                  duration: theme.transitions.duration.standard,
+                  easing: theme.transitions.easing.easeInOut,
+                }),
             },
           }}
         >
-          {drawerContent}
+          <Box
+            sx={{
+              opacity: sidebarOpen ? 1 : 0,
+              transform: sidebarOpen ? 'translateX(0)' : 'translateX(-12px)',
+              transition: (theme) =>
+                theme.transitions.create(['opacity', 'transform'], {
+                  duration: theme.transitions.duration.shorter,
+                  easing: theme.transitions.easing.easeOut,
+                }),
+              pointerEvents: sidebarOpen ? 'auto' : 'none',
+            }}
+          >
+            {drawerContent}
+          </Box>
         </Drawer>
       ) : null}
 
@@ -140,13 +207,18 @@ export function MainLayout() {
         component="main"
         sx={{
           flexGrow: 1,
+          minWidth: 0,
           mt: 8,
           p: { xs: 2, md: 3 },
-          ml: isDesktop && sidebarOpen ? `${SIDEBAR_WIDTH}px` : 0,
-          transition: 'margin-left 180ms ease',
+          transition: (theme) =>
+            theme.transitions.create(['padding'], {
+              duration: theme.transitions.duration.shorter,
+            }),
         }}
       >
-        <Outlet />
+        <Box key={location.pathname} className="page-shell">
+          <Outlet />
+        </Box>
       </Box>
     </Box>
   );

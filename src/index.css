@@ -12,3 +12,37 @@ body,
 body {
   min-width: 320px;
 }
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(11, 95, 255, 0.08), transparent 32%),
+    linear-gradient(180deg, #f7f9fc 0%, #f3f5f8 100%);
+}
+
+.page-shell {
+  animation: page-enter 240ms ease-out;
+  transform-origin: top center;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

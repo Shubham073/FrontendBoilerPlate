@@ -43,10 +43,30 @@ export const appTheme = createTheme({
         },
       },
     },
+    MuiButtonBase: {
+      defaultProps: {
+        disableRipple: true,
+      },
+    },
     MuiPaper: {
       styleOverrides: {
         root: {
           backgroundImage: 'none',
+          transition: 'transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease',
+        },
+      },
+    },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          transition: 'transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease',
+        },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          boxShadow: '0 12px 28px rgba(20, 33, 54, 0.12)',
         },
       },
     },
