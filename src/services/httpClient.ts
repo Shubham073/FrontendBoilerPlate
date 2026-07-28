@@ -1,7 +1,7 @@
 import axios, { AxiosError } from 'axios';
 import { API_TIMEOUT_MS } from '../utils/constants';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL ?? 'https://jsonplaceholder.typicode.com';
+const baseURL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
 
 type AuthTokenReader = () => string | null;
 type UnauthorizedHandler = () => void;

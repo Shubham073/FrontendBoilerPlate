@@ -4,28 +4,32 @@ export const appTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#0b5fff',
+      main: '#054F7D',
+      light: '#4d668a',
+      dark: '#071426',
     },
     secondary: {
-      main: '#ff7a18',
+      main: '#4271b3',
+      light: '#a7c8f5',
+      dark: '#293e5a',
     },
     background: {
-      default: '#f3f5f8',
+      default: '#ffffff',
       paper: '#ffffff',
     },
     text: {
-      primary: '#142136',
-      secondary: '#4c5a70',
+      primary: '#212121',
+      secondary: '#757575',
     },
   },
   typography: {
-    fontFamily: '"Segoe UI", "Trebuchet MS", sans-serif',
+    fontFamily: '"Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     h4: {
-      fontWeight: 700,
-      letterSpacing: 0.2,
+      fontWeight: 600,
+      letterSpacing: 0,
     },
     h6: {
-      fontWeight: 700,
+      fontWeight: 600,
     },
     button: {
       textTransform: 'none',
@@ -33,13 +37,13 @@ export const appTheme = createTheme({
     },
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 8,
   },
   components: {
     MuiAppBar: {
       styleOverrides: {
         root: {
-          boxShadow: '0 10px 25px rgba(20, 33, 54, 0.1)',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.12)',
         },
       },
     },
@@ -66,7 +70,7 @@ export const appTheme = createTheme({
     MuiDrawer: {
       styleOverrides: {
         paper: {
-          boxShadow: '0 12px 28px rgba(20, 33, 54, 0.12)',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
         },
       },
     },

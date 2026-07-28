@@ -4,7 +4,14 @@ import { authReducer, logout, setToken } from './authSlice';
 describe('authSlice', () => {
   it('stores token with setToken', () => {
     const state = authReducer(
-      { token: null, displayName: null, loading: false, error: null },
+      {
+        token: null,
+        displayName: null,
+        role: null,
+        userId: null,
+        loading: false,
+        error: null,
+      },
       setToken('abc-token'),
     );
 
@@ -13,7 +20,14 @@ describe('authSlice', () => {
 
   it('clears token on logout', () => {
     const state = authReducer(
-      { token: 'abc-token', displayName: 'Admin', loading: false, error: null },
+      {
+        token: 'abc-token',
+        displayName: 'Admin',
+        role: null,
+        userId: null,
+        loading: false,
+        error: null,
+      },
       logout(),
     );
 
