@@ -1,5 +1,6 @@
 import axios, { AxiosError } from 'axios';
 import { API_TIMEOUT_MS } from '../utils/constants';
+import { httpErrorHandler } from './httpErrorHandler';
 
 const baseURL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
 
@@ -42,6 +43,8 @@ httpClient.interceptors.response.use(
 
     const fallbackMessage = 'Something went wrong while contacting the server.';
     const message = error.response?.data?.message ?? error.message ?? fallbackMessage;
+
+    httpErrorHandler.emit(message);
 
     return Promise.reject(new Error(message));
   },

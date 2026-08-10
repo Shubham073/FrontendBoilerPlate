@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { CircularProgress, Stack } from '@mui/material';
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { ErrorBoundary } from '../components/error-boundary/ErrorBoundary';
 import { MainLayout } from '../layout/MainLayout';
 import { LoginPage } from '../pages/LoginPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
@@ -33,23 +34,34 @@ function RouteFallback() {
 export function AppRouter() {
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/login"
+        element={
+          <ErrorBoundary>
+            <LoginPage />
+          </ErrorBoundary>
+        }
+      />
       <Route element={<ProtectedRoute />}>
         <Route element={<MainLayout />}>
           <Route
             path="/purchase-orders"
             element={
-              <Suspense fallback={<RouteFallback />}>
-                <PurchaseOrdersPage />
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<RouteFallback />}>
+                  <PurchaseOrdersPage />
+                </Suspense>
+              </ErrorBoundary>
             }
           />
           <Route
             path="/purchase-orders/:poId"
             element={
-              <Suspense fallback={<RouteFallback />}>
-                <PurchaseOrderDetailsPage />
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<RouteFallback />}>
+                  <PurchaseOrderDetailsPage />
+                </Suspense>
+              </ErrorBoundary>
             }
           />
           <Route
@@ -61,25 +73,36 @@ export function AppRouter() {
             <Route
               index
               element={
-                <Suspense fallback={<RouteFallback />}>
-                  <DelegationPage />
-                </Suspense>
+                <ErrorBoundary>
+                  <Suspense fallback={<RouteFallback />}>
+                    <DelegationPage />
+                  </Suspense>
+                </ErrorBoundary>
               }
             />
           </Route>
           <Route
             path="/settings"
             element={
-              <Suspense fallback={<RouteFallback />}>
-                <SettingsPage />
-              </Suspense>
+              <ErrorBoundary>
+                <Suspense fallback={<RouteFallback />}>
+                  <SettingsPage />
+                </Suspense>
+              </ErrorBoundary>
             }
           />
         </Route>
       </Route>
       <Route path="/" element={<Navigate to="/purchase-orders" replace />} />
       <Route path="/home" element={<Navigate to="/purchase-orders" replace />} />
-      <Route path="*" element={<NotFoundPage />} />
+      <Route
+        path="*"
+        element={
+          <ErrorBoundary>
+            <NotFoundPage />
+          </ErrorBoundary>
+        }
+      />
     </Routes>
   );
 }
